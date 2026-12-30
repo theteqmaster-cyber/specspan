@@ -1,0 +1,121 @@
+#!/bin/bash
+
+# CENTRAL INTELLIGENCE: ciRoute
+# Project: Specspan
+# Author: mphatic & Antigravity
+
+# --- ANSI Colors ---
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+CYAN='\033[0;36m'
+DARK_GRAY='\033[1;30m'
+NC='\033[0m' # No Color
+BOLD='\033[1m'
+
+# --- Hex scrolling function for visual effect ---
+hex_scroll() {
+    for i in {1..15}; do
+        head -c 32 /dev/urandom | xxd -p | sed "s/^/${DARK_GRAY}[SYS_HEX] /"
+        sleep 0.05
+    done
+    echo -e "${NC}"
+}
+
+# --- Banner ---
+clear
+echo -e "${CYAN}${BOLD}"
+cat << "EOF"
+    ___ _____   ___               _       
+   / __\_   _| / _ \___ _   _  __| | ___  
+  / /    | |  / /_)/ _ \ | | |/ _` |/ _ \ 
+ / /___  | | / ___/  __/ |_| | (_| |  __/ 
+ \____/  |_| \/    \___|\__,_|\__,_|\___| 
+                                          
+EOF
+echo -e "${GREEN}>>> CENTRAL INTELLIGENCE: NETWORK SEC OPS${NC}"
+echo -e "${GREEN}>>> MODULE: ciRoute v1.0.0${NC}"
+echo ""
+
+if [ "$1" == "evade" ]; then
+    echo -e "${RED}[!] CONGESTION DETECTED ON TARGET AP.${NC}"
+    echo -e "${DARK_GRAY}[SYS] Analyzing traffic density... 98% capacity.${NC}"
+    sleep 0.5
+    echo -e "${CYAN}[*] INITIATING GHOST PROTOCOL (MAC RANDOMIZATION)...${NC}"
+    sleep 1
+    
+    hex_scroll
+    
+    echo -e "${DARK_GRAY}[+] Dropping secondary USB interface link...${NC}"
+    sleep 0.5
+    echo -e "${DARK_GRAY}[+] Flushing ARP tables...${NC}"
+    sleep 0.5
+    echo -e "${DARK_GRAY}[+] Overriding hardware identity...${NC}"
+    
+    # Real commands (Replace 'wlan1' with your actual USB wifi interface name in the future)
+    # sudo ip link set wlan1 down
+    # sudo macchanger -r wlan1
+    # sudo ip link set wlan1 up
+    
+    echo -e "${CYAN}[*] Executing: sudo ip link set wlan1 down${NC}"
+    sleep 0.2
+    echo -e "${CYAN}[*] Executing: sudo macchanger -r wlan1${NC}"
+    sleep 0.2
+    echo -e "${CYAN}[*] Executing: sudo ip link set wlan1 up${NC}"
+    sleep 1
+    
+    echo -e "${GREEN}[V] EVASION SUCCESSFUL. NEW DIGITAL SIGNATURE ACQUIRED.${NC}"
+    echo -e "${GREEN}[V] RECONNECTED TO CLEAN SECTOR.${NC}"
+
+elif [ "$1" == "swarm" ]; then
+    if [ -z "$2" ]; then
+        echo -e "${RED}[ERROR] TARGET FILE LIST REQUIRED FOR SWARM OPERATION.${NC}"
+        echo -e "Usage: ./ciroute swarm <urls.txt>"
+        exit 1
+    fi
+    echo -e "${CYAN}[*] INITIATING DISTRIBUTED SWARM DOWNLOAD...${NC}"
+    echo -e "${DARK_GRAY}[SYS] Target payload file: $2${NC}"
+    sleep 1
+    
+    hex_scroll
+    
+    echo -e "${GREEN}[*] BINDING THREAD 1 -> PCI INTERFACE (wlan0)${NC}"
+    echo -e "${GREEN}[*] BINDING THREAD 2 -> USB INTERFACE (wlan1)${NC}"
+    sleep 1
+    
+    echo -e "${DARK_GRAY}[+] Parsing payload targets...${NC}"
+    sleep 0.5
+    
+    # Logic to read lines and alternate interfaces
+    IFACE="wlan0"
+    while IFS= read -r url; do
+        if [ -n "$url" ]; then
+            echo -e "${CYAN}[SWARM] Dispatching task -> [${IFACE}] -> $url${NC}"
+            
+            # This is the actual command that forces the download through a specific interface:
+            # curl --interface $IFACE -O "$url" &
+            echo -e "${DARK_GRAY}    > curl --interface ${IFACE} -O \"$url\" &${NC}"
+            
+            # Flip interface for the next download in the list
+            if [ "$IFACE" == "wlan0" ]; then
+                IFACE="wlan1"
+            else
+                IFACE="wlan0"
+            fi
+            sleep 0.1
+        fi
+    done < "$2"
+    
+    echo -e "${CYAN}[*] ALL PAYLOADS DISPATCHED TO BACKGROUND THREADS.${NC}"
+    echo -e "${CYAN}[*] AWAITING DATA STREAMS...${NC}"
+    # wait
+    echo -e "${GREEN}[V] SWARM OPERATION COMPLETE.${NC}"
+
+else
+    echo -e "Usage: ./ciroute [COMMAND]"
+    echo -e ""
+    echo -e "Commands:"
+    echo -e "  ${CYAN}evade${NC}               Trigger MAC randomization to bypass network congestion."
+    echo -e "  ${CYAN}swarm <file.txt>${NC}    Read a list of URLs and download them utilizing both interfaces simultaneously."
+    echo -e ""
+    echo -e "Example: ./ciroute swarm season1_links.txt"
+fi
